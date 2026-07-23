@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DT Campus 출결 관리</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #333; margin-bottom: 20px; }
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .status-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .qr-display {
+            margin: 20px 0;
+        }
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #eee;
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+        .check-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .manual-check {
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 DT Campus 출결</h1>
+        <div class="status-card">
+            <div class="status-icon" id="wifi-icon">📶</div>
+            <p id="status-text">DT_campus WiFi에 연결되면 자동 출결 창이 뜹니다</p>
+        </div>
+        <div class="qr-display" id="qr-section" style="display:none;">
+            <h3>오늘의 QR 코드</h3>
+            <div class="qr-code" id="qr-code">QR</div>
+            <button class="check-btn" onclick="checkAttendance()">출결 체크 인</button>
+        </div>
+        <p class="manual-check">수동으로 QR 코드 생성 (iOS/Safari용)</p>
+        <button onclick="generateQr()">QR 코드 생성</button>
+        <footer>DT Campus WiFi/Beacon 출결 시스템 v1.0</footer>
+    </div>
+
+    <script>
+        function generateQr() {
+            const timestamp = new Date().toISOString();
+            const qrData = `attendance:DT_campus:${timestamp}`;
+            document.getElementById('qr-code').innerHTML = `
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}" alt="QR Code">
+            `;
+            document.getElementById('qr-section').style.display = 'block';
+            document.getElementById('status-text').textContent = 'QR 코드가 생성되었습니다!';
+        }
+
+        function checkAttendance() {
+            alert('출결 체크 완료! (데모 버전)');
+        }
+
+        // 데모용: 3초 후 자동 QR 생성
+        setTimeout(generateQr, 3000);
+    </script>
+</body>
+</html>
